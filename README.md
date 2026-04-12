@@ -1,44 +1,129 @@
+# 🚀 Laboratorio de DevOps Híbrido  
+## De Infraestructura On-Premise a Azure Cloud
 
-# Laboratorio de DevOps Híbrido – De Infraestructura On-Premise a Azure Cloud
+## 📌 Visión del Proyecto
 
-## Resumen del Proyecto
-Este repositorio documenta una experiencia práctica en la construcción de una infraestructura híbrida completa, conectando entornos tradicionales on-premise con servicios modernos de nube en Azure.
+Este repositorio documenta el diseño e implementación de una **plataforma híbrida**, integrando infraestructura tradicional on-premise con servicios modernos en Microsoft Azure.
 
-El objetivo del laboratorio es integrar sistemas heredados con plataformas cloud aplicando buenas prácticas de infraestructura, automatización y DevOps.
+El laboratorio simula un entorno corporativo real donde la modernización debe realizarse de forma progresiva, permitiendo la coexistencia entre sistemas legados y arquitecturas cloud-native.
 
-## Estructura del Laboratorio
-El proyecto se organiza en las siguientes fases:
+Se aplican prácticas de:
 
-- **01-Arquitectura**  
-  Decisiones técnicas, diseño de la topología de red y estrategia de virtualización.
+- DevOps
+- Infraestructura como Código (IaC)
+- Automatización
+- Diseño de redes híbridas
+- Gestión de identidad
 
-- **02-Laboratorio Local (On-Premise)**  
-  Configuración del entorno local y servicios principales:
-  Active Directory, redes, virtualización y Linux.
+---
 
-- **03-Resolución de Problemas (Troubleshooting)**  
-  Documentación de problemas reales y sus soluciones, incluyendo conflictos entre Hyper-V y VirtualBox, DNS y escenarios comunes de infraestructura.
+## 🧭 Cómo recorrer este repositorio
 
-- **04-DevOps**  
-  Implementación de control de versiones con Git, contenedores, Infraestructura como Código (IaC) y pipelines de integración y despliegue continuo.
+El proyecto está organizado en fases que reflejan un enfoque real de implementación:
 
-- **05-Híbrido Azure**  
-  Integración con la nube de Azure, sincronización de identidades y estrategia de modernización híbrida.
+1. **Arquitectura**  
+   Diseño de la solución, decisiones técnicas y topología.
 
-## Enfoque Técnico Clave
-- **Modernización de Sistemas Legados**  
-  Integración de entornos tradicionales (COBOL / Mainframe) con prácticas modernas de automatización y pipelines DevOps.
+2. **Laboratorio Local (On-Premise)**  
+   Implementación de servicios base:
+   Active Directory, DNS, redes y servidores Linux.
 
-- **Infraestructura como Código (IaC)**  
-  Automatización de despliegues para garantizar consistencia, repetibilidad y control de cambios.
+3. **Operaciones y Troubleshooting**  
+   Resolución de problemas reales y documentación de incidentes.
 
-- **Redes Híbridas**  
-  Diseño e implementación de comunicación segura entre infraestructura local y servicios en la nube.
+4. **DevOps**  
+   Introducción de automatización:
+   control de versiones, contenedores, IaC y pipelines.
 
-## Objetivos del Proyecto
-- Diseñar y desplegar un entorno corporativo completo on-premise.
-- Aplicar principios DevOps tanto en sistemas legados como cloud-native.
-- Construir una estrategia híbrida de identidad y automatización alineada con las mejores prácticas de Azure.
+5. **Azure Híbrido**  
+   Extensión del entorno hacia la nube:
+   identidad híbrida, integración y modernización.
 
-## Estado del Proyecto
-Este laboratorio se encuentra en desarrollo activo y en evolución continua como parte de un recorrido práctico de formación en infraestructura, DevOps y entornos híbridos On-Premise + Cloud.
+---
+
+## 🏗️ Enfoque Técnico
+
+### 🧩 Modernización de Sistemas Legados
+Integración de entornos tradicionales (COBOL / Mainframe) con prácticas modernas mediante:
+- APIs
+- Contenedores
+- Automatización
+- CI/CD
+
+---
+
+### 📜 Infraestructura como Código (IaC)
+Automatización de despliegues para lograr:
+- Consistencia
+- Reproducibilidad
+- Control de cambios
+- Escalabilidad
+
+---
+
+### 🌐 Redes Híbridas
+Diseño de comunicación segura entre on-premise y Azure:
+- Segmentación de red
+- Resolución de nombres
+- Integración de servicios
+
+---
+
+### ⚙️ DevOps y Automatización
+Aplicación de prácticas modernas:
+- Git como base de versionado
+- Docker para contenerización
+- Pipelines CI/CD
+- Scripts de automatización
+
+---
+
+## 🎯 Objetivos
+
+- Diseñar un entorno corporativo completo on-premise  
+- Integrar infraestructura local con Azure  
+- Aplicar prácticas DevOps en escenarios híbridos  
+- Automatizar despliegues y configuraciones  
+- Construir una base sólida para modernización de sistemas  
+
+---
+
+## 📈 Estado del Proyecto
+
+🟡 En desarrollo activo  
+
+Este laboratorio evoluciona continuamente como parte de un proceso de especialización en:
+
+- DevOps  
+- Cloud Computing  
+- Infraestructura híbrida  
+- Modernización tecnológica  
+
+---
+
+## 📊 Estado actual
+
+Actualmente el laboratorio incluye:
+
+- Diseño de arquitectura base
+- Implementación de entorno on-premise
+- Configuración de servicios de red e identidad
+- Documentación de troubleshooting
+
+---
+## 🚀 Próximos pasos
+
+- Implementación de Infraestructura como Código (Terraform / Bicep)  
+- Automatización de despliegues con pipelines CI/CD  
+- Integración de monitoreo y observabilidad  
+- Simulación de conectividad híbrida (VPN / diseño lógico)  
+
+---
+
+## 🤝 Enfoque del Proyecto
+
+Este no es solo un laboratorio académico, sino un entorno diseñado para:
+
+👉 simular escenarios reales de infraestructura empresarial  
+👉 aplicar buenas prácticas de ingeniería  
+👉 evolucionar hacia una plataforma híbrida productiva  
