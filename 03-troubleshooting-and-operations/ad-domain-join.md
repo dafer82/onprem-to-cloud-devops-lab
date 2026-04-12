@@ -264,4 +264,44 @@ Este diagrama responde a:
 > El domain join no es un comando, es una cadena de dependencias.
 > Un fallo temprano degrada silenciosamente todo lo que sigue.
 
+---
 
+## Causa raíz observada en el laboratorio
+
+Durante la implementación real de este laboratorio, se identificó un patrón crítico:
+
+- El dominio era descubierto correctamente (`realm discover`)
+- DNS resolvía de forma consistente
+- Las credenciales de Active Directory eran válidas
+- Los servicios requeridos estaban instalados
+
+Sin embargo, el **domain join fallaba de forma intermitente o silenciosa**.
+
+### Diagnóstico final
+
+La causa raíz fue un **estado de tiempo no confiable** en el servidor Debian:
+
+- `systemd-timesyncd` activo pero **no sincronizado**
+- `Packet count: 0`
+- Hora aparentemente correcta, pero **no validada por NTP**
+- Kerberos rechazando autenticaciones sin error explícito
+
+Este escenario demuestra que:
+
+> **“Hora correcta visualmente” ≠ “Hora válida para Kerberos”**
+
+### Lección aprendida
+
+En entornos Active Directory:
+
+- El tiempo no es una configuración auxiliar
+- Es un **servicio de identidad**
+- Si el tiempo falla, **todo lo que depende de Kerberos falla después**, incluso si DNS y red parecen correctos
+
+Por este motivo, **nunca debe intentarse un domain join** sin validar previamente:
+
+```bash
+timedatectl
+timedatectl timesync-status
+
+```
