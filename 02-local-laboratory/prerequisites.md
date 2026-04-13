@@ -13,10 +13,10 @@ La verificación de estos prerrequisitos evita conflictos posteriores, especialm
 - Virtualización habilitada en BIOS/UEFI
 - Mínimo recomendado:
     - 4 cores lógicos
-    - 16 Gb de RAM
-    - 80 Gb de espacio libre en disco
+    - 16 GB de RAM
+    - 80 GB de espacio libre en disco
 
-> En este laboratorio se prioriza estabilidad sobre performance extrema.
+> Este documento verifica que el host local esté correctamente preparado...
 
 ---
 
@@ -42,4 +42,32 @@ Verificación en Windows (PowerShell):
 ```powershell
 systeminfo | Select-String "Virtual"
 ```
-- “Si VirtualBox falla en Windows 11, revisar `03-troubleshooting\conflict-hyperv-virtualbox.md`
+VResultado esperado:
+- Virtualization Enabled In Firmware: Yes- 
+
+> Si VirtualBox presenta problemas en Windows 11, revisar:
+> `03-troubleshooting/conflict-hyperv-virtualbox.md`
+
+---
+
+## Validación final
+
+Antes de continuar con la configuración de red y creación de máquinas virtuales, se debe confirmar que:
+- VirtualBox se ejecuta sin errores
+- No hay conflictos con Hyper-V u otros hypervisores
+- La virtualización está habilitada en firmware
+- El host dispone de recursos suficientes 
+
+---
+
+## 4. Hyper-V y características incompatibles
+
+Para evitar conflictos con VirtualBox, las siguientes características deben estar deshabilitadas:
+- Hyper-V
+- Virtual Machine Platform
+- Windows Hypervisor Platform
+
+Verificación:
+
+```powershell
+Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All

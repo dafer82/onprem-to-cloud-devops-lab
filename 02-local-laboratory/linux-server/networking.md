@@ -15,7 +15,99 @@ El servidor Debian se ejecuta como máquina virtual con dos interfaces de red:
 Durante la instalación base no se definió una red persistente, por lo cual fue necesario identificar y declarar explícitamente el gestor de red.
 
 ## Auditoría inicial
-Antes de configurar, se validó el estado del sistema mediante comandos de auditoría para identificar interfaces y gestores activos.
+
+Previo a la configuración de red, se realizará una auditoría del sistema para:
+- Identificar interfaces de red disponibles
+- Determinar el gestor de red activo (systemd-networkd / NetworkManager)
+- Validar configuración actual (DHCP / rutas / DNS)
+
+Esta etapa permitirá definir una configuración persistente y coherente con el entorno del laboratorio.
+
+---
+
+## Configuración esperada
+
+### Interfaz NAT
+- Asignación: DHCP
+- Gateway: presente
+- DNS: externo (durante esta etapa)
+
+### Interfaz Host-Only
+- IP: 192.168.56.20
+- Subnet: 255.255.255.0
+- Gateway: no configurado
+- DNS: 192.168.56.10 (Domain Controller)
+
+---
+
+## Consideraciones
+- Se evita configurar múltiples gateways
+- La resolución DNS interna será gestionada por Active Directory
+- Esta configuración permite separar tráfico interno y externo
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ```bash
 ip -br link

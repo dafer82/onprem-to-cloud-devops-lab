@@ -23,10 +23,10 @@ Esta etapa establece una base estable y actualizada del sistema operativo.
 
 ## Detalles de la instalación 
 
-- Sistema Operativo: Windows Server 2022 Standard
-- Tipo de instalación: Desktop Experiencie
+- Sistema Operativo: Windows Server 2022 Standard (Desktop Experience)
+- Tipo de instalación: Instalación limpia (Custom)
 - Hypervisor: VirtualBox
-- Disco: 80Gb (VDI dinámico)
+- Disco: 80GB (VDI dinámico)
 - Red durante instalación: NAT
 
 ---
@@ -42,12 +42,25 @@ SRV-AD-01
 
 ### Configuración regional
 - Teclado: Latinoamericano
-- zona horaria: UTC-3
+- Zona horaria: UTC-3
 - Hora del sistema validada antes de instalar roles
 
 Esta configuración se realizó previo a la promoción del servidor como Domain Controller para evitar inconsistencias de tiempo en Active Directory.
 
 ### Servicio de tiempo
-Previo a la promoción a Domain Controller, el servicio Windows Time (w32time) se encontraba detenido, lo cual es un comportamiento esperado en un servidor standalone recién instalado.
+Previo a la promoción a Domain Controller, el servicio Windows Time (w32time) se encontraba detenido. La configuración de sincronización de tiempo se realizará una vez instalado Active Directory, ya que en entornos de dominio este servicio es gestionado automáticamente por el propio dominio.
 
-La configuración de sincronización de tiempo se realizará una vez instalado Active Directory.
+---
+
+## Validación inicial
+
+Se verificó que:
+- El sistema inicia correctamente sin errores
+- El usuario Administrator puede iniciar sesión
+- Server Manager se inicia automáticamente
+- No se detectan errores críticos en el sistema
+
+---
+
+## Estado actual
+La máquina virtual SRV-AD-01 se encuentra instalada y operativa, lista para la configuración de red (Host-Only, IP estática) y posterior promoción a Domain Controller.

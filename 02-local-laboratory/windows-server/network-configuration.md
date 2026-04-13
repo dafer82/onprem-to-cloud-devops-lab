@@ -1,4 +1,4 @@
-# Network configuration VM Windows
+# Windows Network Configuration — SRV-AD-01
 
 ## Interfaces:
 - **Ethernet** 
@@ -23,9 +23,9 @@
 
 ### Ethernet 2 (Host-Only)
 - IP: `192.168.56.10`
-- Subnet: `255.255.255.0`
+- Subnet Mask: `255.255.255.0`
 - Default Gateway: **no configurado**
-- DNS: **no configurado en esta etapa**
+- DNS: **no configurado** (será definido tras la instalación de Active Directory)
 
 ---
 
@@ -43,5 +43,24 @@
 Desde PowerShell:
 
 ```powershell
-ipconfig
+ipconfig /all
 ```
+### Se verifica que:
+- La interfaz NAT posee gateway y conectividad externa
+- La interfaz Host-Only tiene IP estática (192.168.56.10)
+- No existe gateway en la interfaz interna
+
+### Resultado esperado:
+- Respuesta exitosa (conectividad a Internet vía NAT)
+
+---
+
+## Estado de la configuración
+
+La máquina SRV-AD-01 cuenta con:
+
+- Conectividad a Internet mediante NAT
+- Red interna configurada mediante Host-Only
+- Dirección IP estática definida para servicios de infraestructura
+
+> Quedando preparada para la instalación de Active Directory.

@@ -15,7 +15,7 @@ Este esquema evita exponer servicios críticos (ej. Active Directory) a la red f
 ### Redes utilizadas
 - **NAT**
   - Propósito: salida a Internet desde las VMs
-  - Observación: VirtualBox crea NAT automáticamente en cada VM configurada como NAT
+  - Observación: VirtualBox provee conectividad NAT automáticamente a cada VM configurada con este tipo de adaptador
 
 - **Host-Only (vboxnet0)**
   - Propósito: red interna del laboratorio (LAN simulada)
@@ -53,7 +53,7 @@ Get-NetAdapter | Where-Object Name -Like "*VirtualBox*" | Select-Object Name, St
 ### 3.2 Verificar IP del adaptador Host-Only
 
 ```powershell
-Get-NetIPAddress | Where-Object IPAddress -Like "192.168.56.*"
+Get-NetIPAddress -AddressFamily IPv4 | Where-Object IPAddress -Like "192.168.56.*"
  ```
 
 ---
@@ -66,7 +66,7 @@ Cada máquina virtual contará con dos interfaces de red:
   - Propósito: salida a Internet
   - Dirección IP: asignada por VirtualBox (DHCP)
   - Gateway: presente
-  - DNS: no utilizado para resolución interna
+  - DNS: no utilizado para resolución interna del laboratorio
 
 - **Interfaz Host-Only**
   - Propósito: red interna del laboratorio
@@ -78,3 +78,27 @@ Esta separación evita:
 - Problemas de resolución DNS
 - Registro incorrecto de IPs en Active Directory
 - Rutas ambiguas en entornos híbridos
+
+---
+
+## 5. Resultado esperado
+
+Al finalizar esta configuración:
+
+- Existe un adaptador Host-Only funcional (`192.168.56.1/24`)
+- DHCP se encuentra deshabilitado en la red interna
+- Las VMs podrán:
+  - Acceder a Internet mediante NAT
+  - Comunicarse entre sí mediante Host-Only
+- La arquitectura de red es consistente con lo definido en `01-architecture`
+
+---
+
+## Relación con arquitectura
+
+Esta configuración implementa el modelo de red definido en:
+`01-architecture/diagrams/network-topology.md`
+
+Manteniendo separación entre:
+- red interna (Host-Only)
+- acceso externo (NAT)

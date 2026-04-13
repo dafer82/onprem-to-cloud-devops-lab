@@ -1,14 +1,12 @@
 # Active Directory Setup – Local Laboratory
 
 ## Objetivo
-Documentar la configuración final de Active Directory Domain Services implementada en el laboratorio on-premise.
-
-Este documento actúa como referencia base de identidad para las siguientes fases del laboratorio (Linux, DevOps e integración híbrida).
+Documentar la configuración base de Active Directory Domain Services implementada en el laboratorio on-premise, estableciendo la referencia central de identidad para las siguientes fases (Linux, DevOps e integración híbrida).
 
 ---
 
 ## Dominio
-- Nombre del dominio: corp.local
+- Nombre del dominio:`corp.local`
 - NetBIOS: CORP
 - Tipo: Nuevo forest
 
@@ -27,10 +25,26 @@ Este documento actúa como referencia base de identidad para las siguientes fase
 
 ## DNS
 - DNS integrado con Active Directory
-- Escucha en:
-  - 192.168.56.10 (Host-Only)
-  - Interfaz NAT (para salida externa)
-- Forwarders configurados durante la instalación
+- Interfaces:
+  - Host-Only: 192.168.56.10 (resolución interna)
+  - NAT: conectividad externa
+- Forwarders 
+  - Configurados para resolución externa
+
+---
+
+## Alcance
+
+**Incluye:**
+- Creación del dominio
+- Configuración del Domain Controller
+- DNS integrado
+- Configuración de red base
+
+**No incluye:**
+- Estructura de OU
+- Usuarios y grupos
+- Políticas de seguridad (GPO)
 
 ---
 
@@ -46,7 +60,27 @@ Este documento actúa como referencia base de identidad para las siguientes fase
 ---
 
 ## Validaciones
+
+### Active Directory
 ```powershell
 dcdiag
-nslookup corp.local
+```
+Resultado esperado:
+- Sin errores críticos
 
+### DNS
+```powershell
+nslookup corp.local
+```
+Resultado esperado:
+- Resolución contra 192.168.56.10
+
+---
+
+## Impacto en el laboratorio
+
+A partir de esta configuración:
+- Active Directory actúa como fuente central de identidad
+- DNS es gestionado por el Domain Controller
+- Las futuras máquinas utilizarán este servidor para resolución de nombres
+- Se establece la base para automatización y gestión centralizada

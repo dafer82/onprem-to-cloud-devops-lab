@@ -1,19 +1,22 @@
-# Domain Join
+# Domain Join — SRV-LNX-01
 
-## Auditoria previa
+## Objetivo
+Integrar el servidor Debian al dominio Active Directory (corp.local).
 
----
+## Componentes
+- Kerberos
+- LDAP
+- SSSD
+- PAM / NSS
 
-## Instalación de paquetes
+## Proceso
+- Configuración de DNS apuntando al DC
+- Instalación de paquetes:
+  - realmd
+  - sssd
+  - krb5-user
+- Join al dominio
 
----
-
-## Join al dominio
-
----
-
-## Validaciones funcionales
-
----
-
-## Decisiones de diseño (por qué sssd, por qué realmd)
+## Validaciones
+- id usuario@corp.local
+- getent passwd
