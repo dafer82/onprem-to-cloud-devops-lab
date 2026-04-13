@@ -2,7 +2,7 @@
 
 ## 1. Contexto
 
-Durante la documentación de la arquitectura se decidió utilizar Mermaid para mantener los diagramas versionados como código.
+Durante la documentación de la arquitectura se decidió utilizar Mermaid para mantener los diagramas versionados como código (Docs-as-Code).
 
 ---
 
@@ -26,10 +26,14 @@ Mostrando errores de parseo.
 
 ## 4. Causa raíz 
 
-**Mermaid es sensible a:**
-- Comentarios inline (texto fuera del bloque)
-- Espacios y caracteres no soportados
-- Diferencias entre renderers (Live Editor vs GitHub)
+Mermaid presenta diferencias de comportamiento según el renderer utilizado.
+
+Problemas comunes:
+
+- Comentarios inline dentro del bloque Mermaid
+- Caracteres especiales no soportados
+- Diferencias entre Mermaid Live Editor y GitHub renderer
+
 
 ---
 
@@ -42,7 +46,33 @@ Mostrando errores de parseo.
 
 ---
 
-## 6. Lecciones aprendidas
+## 6. Ejemplo
+
+### ❌ Incorrecto
+
+```mermaid
+graph TD
+A --> B %% comentario rompe render
+```
+
+### ✅ Correcto
+
+```mermaid
+graph TD
+A --> B 
+
+```
+----
+## 7. Buenas prácticas
+
+- Validar en el entorno (`GitHub`)
+- Mantener diagramas simples
+- Evitar lógica compleja en Mermaid
+- Tratar los diagramas como código productivo
+
+----
+
+## 8. Lecciones aprendidas
 
 - Mermaid debe validarse en el renderer final (`GitHub`)
 - Los diagramas como código requieren el mismo rigor que el código
