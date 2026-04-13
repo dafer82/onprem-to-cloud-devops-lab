@@ -52,7 +52,13 @@ flowchart TB
 - Disco: 20+ GB
 - NICs:
     - NAT
-    - Host-Only
+    - Host-Only🚀 Escalabilidad
+
+Este entorno permite:
+
+agregar nuevas VMs fácilmente
+simular entornos multi-tier
+integrar redes híbridas con Azure
 
 ---
 
