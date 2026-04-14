@@ -16,8 +16,6 @@ La verificación de estos prerrequisitos evita conflictos posteriores, especialm
     - 16 GB de RAM
     - 80 GB de espacio libre en disco
 
-> Este documento verifica que el host local esté correctamente preparado...
-
 ---
 
 ## 2. Sistema Operativo Host
